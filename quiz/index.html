@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz SENAI - ADS e Mecatrônica</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Quiz - Cursos do SENAI</h1>
+    <form id="quizForm">
+      <!-- Pergunta 1 -->
+      <div class="question">
+        <h3>1. O que se aprende principalmente no curso de Análise e Desenvolvimento de Sistemas?</h3>
+        <label><input type="radio" name="q1" value="a"> Controle de motores e sensores</label>
+        <label><input type="radio" name="q1" value="b"> Programação e banco de dados</label>
+        <label><input type="radio" name="q1" value="c"> Soldagem e eletrônica</label>
+      </div>
+
+      <!-- Pergunta 2 -->
+      <div class="question">
+        <h3>2. O curso de Mecatrônica é uma combinação de quais áreas?</h3>
+        <label><input type="radio" name="q2" value="a"> Mecânica, Eletrônica e Computação</label>
+        <label><input type="radio" name="q2" value="b"> Administração e Design</label>
+        <label><input type="radio" name="q2" value="c"> Biologia e Química</label>
+      </div>
+
+      <!-- Pergunta 3 -->
+      <div class="question">
+        <h3>3. Qual linguagem é comumente ensinada em ADS?</h3>
+        <label><input type="radio" name="q3" value="a"> Java</label>
+        <label><input type="radio" name="q3" value="b"> Latim</label>
+        <label><input type="radio" name="q3" value="c"> Espanhol</label>
+      </div>
+
+      <!-- Pergunta 4 -->
+      <div class="question">
+        <h3>4. Na Mecatrônica, um dos principais focos é:</h3>
+        <label><input type="radio" name="q4" value="a"> Desenvolvimento de sites</label>
+        <label><input type="radio" name="q4" value="b"> Automação e robótica</label>
+        <label><input type="radio" name="q4" value="c"> Contabilidade</label>
+      </div>
+
+      <!-- Pergunta 5 -->
+      <div class="question">
+        <h3>5. O profissional de ADS pode atuar como:</h3>
+        <label><input type="radio" name="q5" value="a"> Engenheiro mecânico</label>
+        <label><input type="radio" name="q5" value="b"> Desenvolvedor de sistemas</label>
+        <label><input type="radio" name="q5" value="c"> Técnico em soldagem</label>
+      </div>
+
+      <button type="button" id="submitBtn">Enviar Respostas</button>
+    </form>
+
+    <div id="result"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

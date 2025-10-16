@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Vocacional - ADS x Mecatrônica</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    h1 {
+      color: #38bdf8;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .quiz-container {
+      background: #1e293b;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 600px;
+      padding: 20px;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .options button {
+      display: block;
+      width: 100%;
+      background: #334155;
+      color: #f8fafc;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      margin: 6px 0;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .options button:hover {
+      background: #38bdf8;
+    }
+    .result {
+      text-align: center;
+      margin-top: 30px;
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .result h2 {
+      color: #38bdf8;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Quiz Vocacional - Qual curso combina com você?</h1>
+  <div class="quiz-container">
+    <div id="quiz"></div>
+    <div id="result" class="result hidden"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "O que mais te desperta curiosidade?",
+        options: {
+          a: "Como os aplicativos e sistemas funcionam por trás das telas",
+          b: "Como as máquinas e robôs executam seus movimentos",
+          c: "Como unir o digital e o físico em um só projeto"
+        }
+      },
+      {
+        question: "Você prefere trabalhar com:",
+        options: {
+          a: "Computadores e softwares",
+          b: "Equipamentos e máquinas",
+          c: "Um pouco dos dois"
+        }
+      },
+      {
+        question: "Quando algo não funciona direito, você tende a:",
+        options: {
+          a: "Analisar o problema e revisar o código",
+          b: "Abrir o aparelho e investigar o que está errado fisicamente",
+          c: "Procurar uma forma prática e rápida de resolver"
+        }
+      },
+      {
+        question: "Você gostaria mais de:",
+        options: {
+          a: "Criar aplicativos e sistemas para pessoas e empresas",
+          b: "Desenvolver máquinas automatizadas e robôs",
+          c: "Trabalhar em projetos que conectem software e hardware"
+        }
+      },
+      {
+        question: "Qual dessas atividades te parece mais interessante?",
+        options: {
+          a: "Programar e ver um software funcionando",
+          b: "Montar e testar um sistema com motores e sensores",
+          c: "Integrar um sistema digital com um equipamento físico"
+        }
+      },
+      {
+        question: "Você se sente mais confortável com:",
+        options: {
+          a: "Lógica, algoritmos e programação",
+          b: "Mecânica, eletrônica e controle",
+          c: "Resolver problemas que envolvem várias áreas ao mesmo tempo"
+        }
+      },
+      {
+        question: "O que você mais gosta de ver funcionando?",
+        options: {
+          a: "Um site ou aplicativo fluindo perfeitamente",
+          b: "Uma máquina automatizada executando uma tarefa sozinha",
+          c: "Um sistema que combina software e robótica"
+        }
+      },
+      {
+        question: "Qual tipo de erro você prefere resolver?",
+        options: {
+          a: "Um bug no código",
+          b: "Um defeito elétrico ou mecânico",
+          c: "Um problema de integração entre os dois"
+        }
+      },
+      {
+        question: "Você se considera mais:",
+        options: {
+          a: "Analítico e lógico",
+          b: "Prático e experimental",
+          c: "Criativo e adaptável"
+        }
+      },
+      {
+        question: "Você aprende melhor quando:",
+        options: {
+          a: "Estuda conceitos teóricos e códigos",
+          b: "Coloca a mão na massa e testa na prática",
+          c: "Alterna entre teoria e prática"
+        }
+      },
+      {
+        question: "Onde você se imagina trabalhando no futuro?",
+        options: {
+          a: "Em uma empresa de tecnologia, desenvolvendo softwares",
+          b: "Em uma indústria automatizada, mexendo com máquinas e robôs",
+          c: "Em um ambiente que conecte tecnologia digital e automação"
+        }
+      },
+      {
+        question: "Qual tipo de inovação mais te empolga?",
+        options: {
+          a: "Aplicativos, inteligência artificial e dados",
+          b: "Robótica, automação e controle",
+          c: "Internet das Coisas (IoT), onde tudo se conecta"
+        }
+      }
+    ];
+
+    let currentQuestion = 0;
+    let adsScore = 0;
+    let mecScore = 0;
+
+    const quizContainer = document.getElementById("quiz");
+    const resultContainer = document.getElementById("result");
+
+    function loadQuestion() {
+      if (currentQuestion >= questions.length) {
+        showResult();
+        return;
+      }
+
+      const q = questions[currentQuestion];
+      quizContainer.innerHTML = `
+        <div class="question">
+          <h3>${currentQuestion + 1}. ${q.question}</h3>
+          <div class="options">
+            ${Object.entries(q.options)
+              .map(
+                ([key, text]) =>
+                  `<button onclick="selectAnswer('${key}')">${text}</button>`
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectAnswer(option) {
+      if (option === "a") adsScore++;
+      if (option === "b") mecScore++;
+      if (option === "c") {
+        adsScore += 0.5;
+        mecScore += 0.5;
+      }
+      currentQuestion++;
+      loadQuestion();
+    }
+
+    function showResult() {
+      quizContainer.classList.add("hidden");
+      resultContainer.classList.remove("hidden");
+
+      let suggestion = "";
+      if (adsScore > mecScore) {
+        suggestion =
+          "💻 Você tem um perfil voltado para o curso de <strong>Análise e Desenvolvimento de Sistemas (ADS)</strong>!";
+      } else if (mecScore > adsScore) {
+        suggestion =
+          "🤖 Você tem um perfil voltado para o curso de <strong>Mecatrônica Industrial</strong>!";
+      } else {
+        suggestion =
+          "⚙️ Seu perfil é equilibrado! Você se encaixa tanto em <strong>ADS</strong> quanto em <strong>Mecatrônica</strong>.";
+      }
+
+      resultContainer.innerHTML = `
+        <h2>Resultado</h2>
+        <p>${suggestion}</p>
+        <p>Pontuação Final:</p>
+        <p>ADS: ${adsScore.toFixed(1)} | Mecatrônica: ${mecScore.toFixed(1)}</p>
+        <button onclick="restartQuiz()">Refazer Quiz</button>
+      `;
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      adsScore = 0;
+      mecScore = 0;
+      quizContainer.classList.remove("hidden");
+      resultContainer.classList.add("hidden");
+      loadQuestion();
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
